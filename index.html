@@ -1,0 +1,101 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #ffb6c1; /* soft pink background as fallback */
+}
+
+h1 { 
+  font-size: 32px; 
+  color: white;
+  text-shadow: 2px 2px 8px #000;
+  margin-top: 60px;
+}
+
+button {
+  font-size: 20px;
+  padding: 12px 28px;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yes { left: 40%; top: 55%; }
+#no { left: 55%; top: 55%; }
+
+img {
+  margin-top: 20px;
+  max-width: 320px;
+  border-radius: 12px;
+}
+
+/* Petal style */
+.petal {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-image: url('https://i.ibb.co/8cQ0Q1B/rose-petal.png'); /* small rose petal */
+  background-size: cover;
+  pointer-events: none;
+  opacity: 0.8;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Animation for petals falling */
+@keyframes fall {
+  0% { transform: translateY(-50px) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0.5; }
+}
+</style>
+</head>
+<body>
+
+<h1>will you be my valentine lina 🙃 ❤️</h1>
+
+<button id="yes" onclick="yes()">Yes</button>
+<button id="no" onmouseover="moveNo()">No</button>
+
+<script>
+// Yes button
+function yes() {
+  document.body.innerHTML = `
+    <h1>I knew u would 😎😎😎</h1>
+    <img src="https://media.giphy.com/media/3oz8xAFtqoOUUrsh7W/giphy.gif">
+  `;
+}
+
+// No button moves
+function moveNo() {
+  const no = document.getElementById("no");
+  const maxX = window.innerWidth - no.offsetWidth;
+  const maxY = window.innerHeight - no.offsetHeight;
+  no.style.left = Math.random() * maxX + "px";
+  no.style.top = Math.random() * maxY + "px";
+}
+
+// Generate falling petals
+function createPetals() {
+  const count = 30; // number of petals
+  for (let i = 0; i < count; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.style.left = Math.random() * window.innerWidth + 'px';
+    petal.style.animationDuration = (5 + Math.random() * 5) + 's'; // random speed
+    petal.style.animationDelay = Math.random() * 5 + 's';          // staggered start
+    document.body.appendChild(petal);
+  }
+}
+
+createPetals();
+</script>
+
+</body>
+</html>
